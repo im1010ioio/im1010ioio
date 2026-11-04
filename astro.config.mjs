@@ -1,6 +1,7 @@
 import { defineConfig } from 'astro/config'
 import tailwindcss from '@tailwindcss/vite'
 import mdx from '@astrojs/mdx'
+import { unified } from '@astrojs/markdown-remark'
 import partytown from '@astrojs/partytown'
 import icon from 'astro-icon'
 import rehypeFigureTitle from 'rehype-figure-title'
@@ -11,26 +12,28 @@ import { remarkModifiedTime } from './src/plugins/remark-modified-time.mjs'
 
 // https://astro.build/config
 export default defineConfig({
-	site: 'https://im1010ioio.dev',
-	base: '/',
-	integrations: [
-		mdx(),
-		icon(),
-		partytown({
-			config: {
-				forward: ['dataLayer.push'],
-			},
-		}),
-	],
-	vite: {
-		plugins: [tailwindcss()],
-	},
-	markdown: {
-		remarkPlugins: [remarkReadingTime, remarkModifiedTime],
-		rehypePlugins: [
-			rehypeFigureTitle,
-			rehypeAccessibleEmojis,
-			[rehypeExternalLinks, { target: '_blank', rel: ['noopener', 'noreferrer'] }],
-		],
-	},
+    site: 'https://im1010ioio.dev',
+    base: '/',
+    integrations: [
+        mdx(),
+        icon(),
+        partytown({
+            config: {
+                forward: ['dataLayer.push'],
+            },
+        }),
+    ],
+    vite: {
+        plugins: [tailwindcss()],
+    },
+    markdown: {
+        processor: unified({
+            remarkPlugins: [remarkReadingTime, remarkModifiedTime],
+            rehypePlugins: [
+                rehypeFigureTitle,
+                rehypeAccessibleEmojis,
+                [rehypeExternalLinks, { target: '_blank', rel: ['noopener', 'noreferrer'] }],
+            ],
+        }),
+    },
 })

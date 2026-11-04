@@ -68,6 +68,7 @@ coverImageCredit: ''
 
 - 繁花
 - 百年孤寂
+- 嫁金釵
 
 ### 動漫
 
@@ -77,6 +78,8 @@ coverImageCredit: ''
 - 魔法帽的工作室
 - 穹廬下的魔女
 - 我是不才惡女
+- 藥屋少女的獨語
+- 亂馬 1/2
 
 ### 遊戲
 
@@ -87,3 +90,5 @@ coverImageCredit: ''
 - Just Dance
 - 瑪利歐賽車
 - gogh: Focus with Your Avatar
+- 指揮家 MAESTRO
+- 逆轉裁判123
