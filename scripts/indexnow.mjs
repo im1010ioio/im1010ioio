@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto'
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import process from 'node:process'
 import { setTimeout as sleep } from 'node:timers/promises'
+import { fileURLToPath } from 'node:url'
 
 const { URL, fetch, AbortSignal } = globalThis
 const host = readFileSync('public/CNAME', 'utf8').trim()
@@ -12,26 +13,30 @@ function pagePath(url) {
     if (url !== `${origin}${page.pathname}` || !page.pathname.endsWith('/')) {
         throw new Error(`Unexpected sitemap URL: ${url}`)
     }
-    return page.pathname
+    return fileURLToPath(`file://${page.pathname}`)
 }
 
 function snapshot() {
     const sitemap = readFileSync('dist/sitemap.xml', 'utf8')
     const pages = {}
-    for (const [, url] of sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)) {
+    for (const [, loc] of sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)) {
+        const url = loc.replaceAll('&amp;', '&')
         const html = readFileSync(`dist${pagePath(url)}index.html`, 'utf8')
         // Include list sections after </main>, but ignore shared navigation, CSS and footer year.
         const start = html.indexOf('<main')
         const end = html.lastIndexOf('<footer')
-        if (start < 0 || end < start || !html.includes(`<link rel="canonical" href="${url}"`)) {
-            throw new Error(`Check page layout or canonical URL: ${url}`)
+        const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1]
+        if (canonical && canonical !== loc && canonical !== url) {
+            throw new Error(`Check canonical URL: ${url}`)
         }
+        // Standalone pages may use their own layout instead of BaseLayout.
+        const content = start >= 0 && end > start ? html.slice(start, end) : html
         const metadata = html.match(
             /<title>.*?<\/title>|<meta (?:name="(?:description|robots)"|property="og:[^"]+")[^>]*>/gs
         )
         pages[url] = createHash('sha256')
-            .update(metadata.join(''))
-            .update(html.slice(start, end))
+            .update(metadata?.join('') ?? '')
+            .update(content)
             .digest('hex')
     }
     if (!Object.keys(pages).length) {

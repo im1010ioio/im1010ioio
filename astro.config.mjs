@@ -9,6 +9,7 @@ import { rehypeAccessibleEmojis } from 'rehype-accessible-emojis'
 import rehypeExternalLinks from 'rehype-external-links'
 import { remarkReadingTime } from './src/plugins/remark-reading-time.mjs'
 import { remarkModifiedTime } from './src/plugins/remark-modified-time.mjs'
+import filterSitemap from './src/plugins/filter-sitemap.mjs'
 
 // https://astro.build/config
 export default defineConfig({
@@ -17,6 +18,7 @@ export default defineConfig({
     integrations: [
         mdx(),
         icon(),
+        filterSitemap,
         partytown({
             config: {
                 forward: ['dataLayer.push'],

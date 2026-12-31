@@ -1,66 +1,63 @@
+import { globSync, statSync } from 'node:fs'
 import type { APIRoute } from 'astro'
 import { getCollection } from 'astro:content'
+import { gitModifiedTime } from '../plugins/remark-modified-time.mjs'
 
-const SITE = 'https://im1010ioio.dev'
-
-// Static pages with fixed priorities
-const STATIC_PAGES = [
-	{ url: '/', priority: 1.0 },
-	{ url: '/blog/', priority: 0.9 },
-	{ url: '/polaris-lab/', priority: 0.9 },
-	{ url: '/about/', priority: 0.7 },
-	{ url: '/now/', priority: 0.7 },
-	{ url: '/privacy/', priority: 0.64 },
-]
-
-function formatDate(date: Date): string {
-	return date.toISOString()
+// These settings supplement discovered pages. They never create URLs.
+const pageSettings: Record<string, { priority?: number; sources?: string[] }> = {
+    '/': { priority: 1, sources: ['src/content/blog', 'src/content/polaris-lab'] },
+    '/blog/': { priority: 0.9, sources: ['src/content/blog'] },
+    '/polaris-lab/': { priority: 0.9, sources: ['src/content/polaris-lab'] },
+    '/now/': { sources: ['src/content/now/now.md'] },
+    '/privacy/': { priority: 0.64 },
 }
 
-function formatPriority(p: number): string {
-	return p.toFixed(2)
-}
+export const GET: APIRoute = async ({ site }) => {
+    if (!site) {
+        throw new Error('Set site in astro.config.mjs to generate the sitemap.')
+    }
 
-export const GET: APIRoute = async () => {
-	const blogEntries = await getCollection('blog')
-	const polarisEntries = await getCollection('polaris-lab')
+    const pages = new Map<string, { lastmod: Date; priority: number }>()
+    for (const file of globSync('**/*.{astro,md,mdx,html}', { cwd: 'src/pages' })) {
+        // Collection routes are resolved below using their actual Astro IDs.
+        if (file.includes('[') || file.split('/').some((part) => part.startsWith('_'))) {
+            continue
+        }
+        const route = `/${file}`.replace(/\.[^.]+$/, '').replace(/\/index$/, '')
+        const path = `${route}/`
+        if (path === '/404/' || path === '/500/') {
+            continue
+        }
+        const source = `src/pages/${file}`
+        const { priority = 0.7, sources = [] } = pageSettings[path] ?? {}
+        const lastmod = gitModifiedTime(source, ...sources) ?? statSync(source).mtime
+        pages.set(path, { lastmod, priority })
+    }
 
-	const blogUrls = blogEntries.map((entry) => ({
-		url: `/blog/${entry.id.replace('.md', '')}/`,
-		priority: entry.data.priority ?? 0.7,
-		lastmod: entry.data.updatedDate ?? entry.data.pubDate,
-	}))
+    for (const collection of ['blog', 'polaris-lab'] as const) {
+        for (const entry of await getCollection(collection)) {
+            const modified = entry.filePath ? gitModifiedTime(entry.filePath) : undefined
+            pages.set(`/${collection}/${entry.id}/`, {
+                lastmod: modified ?? entry.data.updatedDate ?? entry.data.pubDate,
+                priority: entry.data.priority ?? 0.7,
+            })
+        }
+    }
 
-	const polarisUrls = polarisEntries.map((entry) => ({
-		url: `/polaris-lab/${entry.id.replace('.md', '')}/`,
-		priority: entry.data.priority ?? 0.7,
-		lastmod: entry.data.updatedDate ?? entry.data.pubDate,
-	}))
+    const sorted = [...pages].sort(([a], [b]) => a.localeCompare(b, 'en'))
+    const urls = sorted.map(([path, { lastmod, priority }]) => {
+        const loc = new URL(path, site).href.replaceAll('&', '&amp;')
+        return `  <url>
+    <loc>${loc}</loc>
+    <lastmod>${lastmod.toISOString()}</lastmod>
+    <priority>${priority.toFixed(2)}</priority>
+  </url>`
+    })
 
-	const contentUrls = [...blogUrls, ...polarisUrls]
-
-	const xml = `<?xml version="1.0" encoding="UTF-8"?>
+    const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${STATIC_PAGES.map(
-	({ url, priority }) => `  <url>
-    <loc>${SITE}${url}</loc>
-    <priority>${formatPriority(priority)}</priority>
-  </url>`,
-).join('\n')}
-${contentUrls
-	.map(
-		({ url, priority, lastmod }) => `  <url>
-    <loc>${SITE}${url}</loc>
-    <lastmod>${formatDate(lastmod)}</lastmod>
-    <priority>${formatPriority(priority)}</priority>
-  </url>`,
-	)
-	.join('\n')}
+${urls.join('\n')}
 </urlset>`
 
-	return new Response(xml, {
-		headers: {
-			'Content-Type': 'application/xml; charset=utf-8',
-		},
-	})
+    return new Response(xml, { headers: { 'Content-Type': 'application/xml; charset=utf-8' } })
 }
