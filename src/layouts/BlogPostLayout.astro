@@ -1,7 +1,8 @@
 ---
 import type { CollectionEntry } from 'astro:content'
 import FormattedDate from '../components/FormattedDate.astro'
-import type { MarkdownHeading, ImageMetadata } from 'astro'
+import type { MarkdownHeading } from 'astro'
+import { getPostCover } from '../utils/postCover'
 import TableOfContents from '../components/TableOfContents.astro'
 import dayjs from 'dayjs'
 import utc from 'dayjs/plugin/utc'
@@ -31,18 +32,14 @@ import BaseLayout from './BaseLayout.astro'
 import { Image } from 'astro:assets'
 import { Icon } from 'astro-icon/components'
 
-const blogImages = import.meta.glob<{ default: ImageMetadata }>(
-	'/src/assets/blogimages/**/*.{jpeg,jpg,png,gif}'
-)
-
-const coverImagePath = `/src/assets/blogimages/${collection}/${slug}/cover.png`
+const cover = getPostCover(collection, slug)
 
 const lastModified = remarkPluginFrontmatter?.lastModified
 	? dayjs(remarkPluginFrontmatter.lastModified).utc().format('YYYY-MM-DD')
 	: ''
 ---
 
-<BaseLayout title={title} description={description}>
+<BaseLayout title={title} description={description} image={cover?.src}>
 	<main>
 		<article>
 			<div
@@ -99,10 +96,10 @@ const lastModified = remarkPluginFrontmatter?.lastModified
 							}
 
 							{
-								blogImages[coverImagePath] && (
+                                cover && (
 									<>
 										<Image
-											src={blogImages[coverImagePath]()}
+                                            src={cover}
 											alt={title}
 											class="rounded-lg mb-8"
 										/>

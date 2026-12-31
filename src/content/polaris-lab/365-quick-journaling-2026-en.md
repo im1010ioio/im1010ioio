@@ -2,12 +2,6 @@
 title: '365 Quick Journaling (2026) - Free Notion Template'
 description: 'Quickly capture daily moments by completing your diary with 0-1 sentences and logging your mood—perfect for a busy lifestyle! You can keep it simple or add detailed entries.'
 pubDate: 2026-01-15
-cuid: cm5gl3p2p000r09l2fv9r619e
-slug: 365-quick-journaling-2026-en
-coverImageCredit: ''
-cover: 
-ogImage: 
-tags: notion, notion-templates
 priority: 0.64
 ---
 

@@ -2,12 +2,6 @@
 title: '6 個步驟設定我的年度目標 - 免費 Notion 範本（模板）'
 description: '這個範本（模板）透過想像未來的葬禮，回推出你的長期展望與目標，並且拆分出今年內可實現的任務。一共有 6 個步驟幫助您設定明確的年度目標，同時反思生命的意義和方向，引導您發現生活的真正價值。'
 pubDate: Fri Dec 27 2024 06:55:03 GMT+0000 (Coordinated Universal Time)
-cuid: cm56eecun001409mnhnyi3zaf
-slug: 6-steps-to-set-my-annual-goals-cht
-coverImageCredit: ''
-cover: https://cdn.hashnode.com/res/hashnode/image/upload/v1735281221799/7806c0a2-bec9-4cd7-9fe2-459fa23fbb95.png
-ogImage: https://cdn.hashnode.com/res/hashnode/image/upload/v1735282257903/cfa4a145-53b8-4afc-bbf9-add56caf5f93.png
-tags: notion, notion-templates
 priority: 0.7
 ---
 

@@ -2,12 +2,6 @@
 title: '365 天的秒速日記 (2025 年) - 免費 Notion 範本（模板）'
 description: '快速記錄每天的生活點滴，用 0-1 句話完成今日日記，並且記錄心情，適合忙碌生活！既可簡單書寫也能詳細補充，內含感恩、聚會、親子、電影四種範本，可詳細記錄文字與圖片。寫日記無壓力，即使有空白日也無妨，365 天後依然可以一目了然整年的概況。'
 pubDate: Fri Jan 03 2025 07:50:22 GMT+0000 (Coordinated Universal Time)
-cuid: cm5gggghs000h08lcc0vt0gvc
-slug: 365-quick-journaling-2025-cht
-coverImageCredit: ''
-cover: https://cdn.hashnode.com/res/hashnode/image/upload/v1735889951222/b9ea5369-ce10-4406-898d-b0143f20866a.png
-ogImage: https://cdn.hashnode.com/res/hashnode/image/upload/v1735890610388/ff17a2ad-f8d8-4b27-bdf1-e74502743bec.png
-tags: notion, notion-templates
 priority: 0.64
 ---
 

@@ -3,8 +3,6 @@ title: '365 天的秒速日記 (2027 年) - 免費 Notion 範本（模板）'
 description: '2027 年的秒速日記！快速記錄每天的生活點滴，用 0-1 句話完成今日日記，並且記錄心情，適合忙碌生活！既可簡單書寫也能詳細補充，內含感恩、聚會、親子、電影四種範本，可詳細記錄文字與圖片。寫日記無壓力，即使有空白日也無妨，365 天後依然可以一目了然整年的概況。'
 pubDate: 2026-12-31
 slug: 365-days-of-quick-journaling-2027-cht
-coverImageCredit: ''
-tags: notion, notion-templates, 2026
 priority: 0.8
 ---
 

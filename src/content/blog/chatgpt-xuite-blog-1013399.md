@@ -1,14 +1,7 @@
 ---
 title: '用 ChatGPT 部落格搬家：101上山走走 (Xuite 部落格)'
-seoTitle: '用 ChatGPT 部落格搬家：101上山走走 (Xuite 部落格)'
 description: '由於 Xuite 部落格即將於本月月底關站，所以我幫忙我爸爸將部落格「101上山走走」搬家。10 幾年、408 篇文章、400 萬瀏覽次數，隨著 Xuite 關閉，回憶就這樣不見的話，太可惜了。'
 pubDate: Thu Aug 24 2023 16:32:23 GMT+0000 (Coordinated Universal Time)
-cuid: cllpdtk7k000f09jw5sfefz8u
-slug: chatgpt-xuite-blog-1013399
-coverImageCredit: ''
-cover: https://cdn.hashnode.com/res/hashnode/image/upload/v1692891871945/852985cc-f0d9-44af-9faf-92e9d1be310b.png
-ogImage: https://cdn.hashnode.com/res/hashnode/image/upload/v1692891913984/22187f6a-b1d0-4bc2-b9a1-4ffd8a021cf7.png
-tags: ai, blogging, chatgpt, vuepress
 priority: 0.8
 ---
 
@@ -29,7 +22,7 @@ priority: 0.8
 
 ### 101上山走走 新站畫面
 
-![101上山走走 新站畫面](https://cdn.hashnode.com/res/hashnode/image/upload/v1692894349921/dae83455-40b7-4796-a541-b9c660f26244.png)
+![101上山走走 新站畫面](../../assets/blogimages/blog/1013399-blog/cover.png)
 
 ---
 

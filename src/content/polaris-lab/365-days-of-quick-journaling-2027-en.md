@@ -2,9 +2,6 @@
 title: '365 Days of Quick Journaling (2027) - Free Notion Template'
 description: 'With just one sentence (or none at all) and a quick mood check-in, you can easily document your everyday life. Keep your entries short and sweet, or explore four themed journaling templates: Gratitude, Gatherings, Parenting, and Movies.'
 pubDate: 2026-12-31
-slug: 365-days-of-quick-journaling-2027-en
-coverImageCredit: ''
-tags: notion, notion-templates, 2026
 priority: 0.8
 ---
 

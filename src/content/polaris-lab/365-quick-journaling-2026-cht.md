@@ -2,12 +2,6 @@
 title: '365 天的秒速日記 (2026 年) - 免費 Notion 範本（模板）'
 description: '2026秒速日記在 Notion 其實已經上架一陣子啦！快速記錄每天的生活點滴，用 0-1 句話完成今日日記，並且記錄心情，適合忙碌生活！既可簡單書寫也能詳細補充，內含感恩、聚會、親子、電影四種範本，可詳細記錄文字與圖片。寫日記無壓力，即使有空白日也無妨，365 天後依然可以一目了然整年的概況。'
 pubDate: Wed Jan 07 2026 10:45:55 GMT+0000 (Coordinated Universal Time)
-cuid: cmk3w7jtu000a02k1d1w19pij
-slug: 365-quick-journaling-2026-cht
-coverImageCredit: ''
-cover: https://cdn.hashnode.com/res/hashnode/image/upload/v1767782374687/5bfaf496-0263-467e-9535-126f4a66588c.png
-ogImage: https://cdn.hashnode.com/res/hashnode/image/upload/v1767782746817/3fd3893f-1900-4fb1-a21e-a9983751e00f.png
-tags: notion, notion-templates, 2026
 priority: 0.64
 ---
 

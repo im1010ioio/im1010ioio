@@ -2,12 +2,6 @@
 title: '為什麼這個帳號叫作北極星實驗室呢？'
 description: '古代在航海時，都是依據北極星在前進，於是名稱就從「小鬧劇」成為了「北極星」。並且，我想創作的 Notion 模板，其中一個期望是要在日常中落實正念的概念（因為目前市面上沒有太多正念相關的 Notion 模板），所以有發光的事物作為代表好像也挺不錯的。'
 pubDate: 2024-12-25
-cuid:
-slug: what-is-polaris-lab
-coverImageCredit: ''
-cover: https://cdn.hashnode.com/res/hashnode/image/upload/v1735281221799/7806c0a2-bec9-4cd7-9fe2-459fa23fbb95.png
-ogImage: https://cdn.hashnode.com/res/hashnode/image/upload/v1735282257903/cfa4a145-53b8-4afc-bbf9-add56caf5f93.png
-tags: notion, notion-templates
 priority: 0.7
 ---
 

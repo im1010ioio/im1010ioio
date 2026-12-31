@@ -1,15 +1,11 @@
 ---
 import FormattedDate from './FormattedDate.astro'
-import type { ImageMetadata } from 'astro'
+import { getPostCover } from '../utils/postCover'
 import { Image } from 'astro:assets'
 
 const { post } = Astro.props
 
-const blogImages = import.meta.glob<{ default: ImageMetadata }>(
-    '/src/assets/blogimages/**/*.{jpeg,jpg,png,gif}'
-)
-
-const coverImagePath = `/src/assets/blogimages/${post.collection}/${post.id}/cover.png`
+const cover = getPostCover(post.collection, post.id)
 ---
 
 <a
@@ -17,9 +13,9 @@ const coverImagePath = `/src/assets/blogimages/${post.collection}/${post.id}/cov
     class="flex flex-col gap-4 pb-8 h-full group transition-colors"
 >
     {
-        blogImages[coverImagePath] && (
+        cover && (
             <Image
-                src={blogImages[coverImagePath]()}
+                src={cover}
                 alt={post.data.title}
                 class="object-cover rounded-xl aspect-video"
             />
