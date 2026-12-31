@@ -45,6 +45,10 @@ coverImageCredit: ''
 - 開始使用 [gogh: Focus with Your Avatar (Steam)](https://store.steampowered.com/app/3213850/gogh_Focus_with_Your_Avatar/) 的蕃茄鐘輔助工作，歡迎和我一起開房間：Coworking Loft (房間 ID：`A7TBJ0NDA505`)
   ![Coworking Loft at gogh: Focus with Your Avatar](../../assets/blogimages/coworking-loft.jpeg)
 - 我用 AI 幫忙做了家鄉鐵路的班次查詢小工具「[內灣線轉乘攻略](https://neiwan-line.im1010ioio.dev/)」！之後再寫詳細文章介紹。
+- 明年 2027 的 Notion 模板其實上架了唷！
+  - [365 天的秒速日記 (2027 年) - 免費 Notion 範本（模板）](/polaris-lab/365-days-of-quick-journaling-2027-cht)
+  - [365 Days of Quick Journaling (2027) - Free Notion Template](/polaris-lab/365-days-of-quick-journaling-2027-en)
+- 祝大家 2027 新年快樂！
 
 ## 📺 最近娛樂
 
